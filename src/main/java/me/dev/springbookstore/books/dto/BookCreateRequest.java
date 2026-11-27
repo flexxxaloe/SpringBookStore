@@ -16,7 +16,7 @@ public record BookCreateRequest (
         @NotNull
         Long authorId,
 
-        @Size(max = 255) // change later to 500
+        @Size(max = 255)
         String description,
 
         @NotNull

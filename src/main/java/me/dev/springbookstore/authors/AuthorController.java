@@ -40,7 +40,7 @@ public class AuthorController {
                 pageable.getPageSize(),
                 pageable.getOffset()
         );
-        //GET /authors/5/books?page=0&size=20
+
         return ResponseEntity.ok(authorService.getBooksOfAuthor(authorId, pageable));
     }
 

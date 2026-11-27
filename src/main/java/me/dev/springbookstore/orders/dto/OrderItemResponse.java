@@ -5,6 +5,6 @@ public record OrderItemResponse(
         String bookTitle,
         Integer quantity,
         Long priceAtPurchase,
-        Long lineTotal // это че
+        Long lineTotal // quantity * priceAtPurchase, in cents
 ) {
 }

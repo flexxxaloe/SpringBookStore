@@ -64,10 +64,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponseDto> handleDataIntegrityViolation(
             DataIntegrityViolationException e) {
-        /*
-        при нарушении ограничений целостности данных в базе данных;
-        у нас по идее может быть дата race на username/email тк они unique например
-         */
+        // e.g. two concurrent registrations with the same username or email
+
 
         log.warn("Database integrity constraint violation", e);
 
@@ -150,7 +148,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponseDto> handleValidation(MethodArgumentNotValidException e) {
-        // Spring не может провалидировать @RequestBody, который помечен @Valid.
+        // Thrown when a @Valid request body fails validation
         log.warn("Validation failed ", e);
 
         String message = e.getBindingResult()

@@ -6,7 +6,6 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -39,7 +38,6 @@ public class JwtService {
                 .id(UUID.randomUUID().toString())
                 .signWith(getKey())
                 .compact();
-        //.claim("role", role) и можно было бы String role передать (например)
     }
 
     public String extractUsername(String token) {

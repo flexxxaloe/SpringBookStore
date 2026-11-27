@@ -50,8 +50,8 @@ public class BookEntity {
     private Long version;
 
 
-    @PrePersist // перед сохранением
-    @PreUpdate // перед обновлением
+    @PrePersist
+    @PreUpdate
     public void updateStatus() {
         if (amount == 0) {
             bookStatus = BookStatus.OUT_OF_STOCK;

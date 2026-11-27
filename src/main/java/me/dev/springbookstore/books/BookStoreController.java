@@ -65,11 +65,7 @@ public class BookStoreController {
     @PostMapping
     public ResponseEntity<BookResponse> addBook(@Valid @RequestBody BookCreateRequest createBook) {
         log.info("Calling addBook with book {}", createBook);
-        //ResponseEntity.of Он используется, когда ты ищешь объект и не уверен, что он существует.
-        /*
-        Optional<Book> book = bookService.findById(id);
-        return ResponseEntity.of(book);
-         */
+
         return ResponseEntity.status(HttpStatus.CREATED).body(bookStoreService.addBook(createBook));
     }
 
