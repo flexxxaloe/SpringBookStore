@@ -4,8 +4,10 @@ package me.dev.springbookstore;
 import jakarta.persistence.EntityManager;
 import me.dev.springbookstore.authors.AuthorEntity;
 import me.dev.springbookstore.authors.AuthorRepository;
+import me.dev.springbookstore.authors.AuthorService;
 import me.dev.springbookstore.books.BookEntity;
 import me.dev.springbookstore.books.BookStoreRepository;
+import me.dev.springbookstore.books.dto.BookResponse;
 import me.dev.springbookstore.orders.OrderRepository;
 import me.dev.springbookstore.orders.OrderService;
 import me.dev.springbookstore.orders.dto.OrderCreateRequest;
@@ -19,6 +21,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.concurrent.DelegatingSecurityContextExecutorService;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -286,6 +290,39 @@ public class IntegrationTest {
         assertThat(secondAfter.getAmount()).isZero();
         assertThat(orderRepository.count()).isZero();
 
+    }
+
+    @Autowired
+    private AuthorService authorService;
+
+    @Test
+    void getBooksOfAuthorMapsAuthorNameOutsideTransaction() {
+        AuthorEntity author = new AuthorEntity();
+        author.setName("Test Author");
+        author.setBornDate(LocalDate.now());
+        authorRepository.saveAndFlush(author);
+
+        BookEntity availableBook = new BookEntity();
+        availableBook.setTitle("Book 1");
+        availableBook.setAmount(2);
+        availableBook.setPublicationDate(LocalDate.now());
+        availableBook.setPrice(1000L);
+        availableBook.setAuthor(author);
+        bookRepository.saveAndFlush(availableBook);
+
+        BookEntity secondBook = new BookEntity();
+        secondBook.setTitle("Book 2");
+        secondBook.setAmount(11);
+        secondBook.setPublicationDate(LocalDate.now());
+        secondBook.setPrice(2000L);
+        secondBook.setAuthor(author);
+        bookRepository.saveAndFlush(secondBook);
+
+        Page<BookResponse> page = authorService.getBooksOfAuthor(author.getId(), PageRequest.of(0, 10));
+
+        assertThat(page.getContent())
+                .hasSize(2)
+                .allSatisfy(book -> assertThat(book.authorName()).isEqualTo("Test Author"));
     }
 
 

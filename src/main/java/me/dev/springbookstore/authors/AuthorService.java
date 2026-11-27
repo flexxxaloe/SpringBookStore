@@ -26,7 +26,9 @@ public class AuthorService {
     private final AuthorMapper authorMapper;
     private final BookMapper bookMapper;
 
-
+    // open-in-view is disabled and BookMapper reads the lazy author,
+    // so the persistence context must stay open while mapping
+    @Transactional(readOnly = true)
     public Page<BookResponse> getBooksOfAuthor(Long authorId, Pageable pageable) {
 
         authorRepository.findById(authorId)
