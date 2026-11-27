@@ -24,7 +24,7 @@ public class JwtService {
             @Value("${jwt.secret}") String secret,
             @Value("${jwt.expiration}") Long expiration
     ) {
-        this.key = Keys.hmacShaKeyFor( // Один и тот же ключ используется и для подписи, и для проверки.
+        this.key = Keys.hmacShaKeyFor( // The same key is used for both signing and verification (symmetric algorithm)
                 secret.getBytes(StandardCharsets.UTF_8)
         );
         this.expiration = expiration;

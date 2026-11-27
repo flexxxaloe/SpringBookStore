@@ -26,8 +26,6 @@ public class AuthorController {
 
     private final AuthorService authorService;
 
-    private final BookStoreService bookStoreService;
-
     @GetMapping("/{id}/books")
     public ResponseEntity<Page<BookResponse>> getBooksOfAuthor(
             @PathVariable("id") Long authorId,
