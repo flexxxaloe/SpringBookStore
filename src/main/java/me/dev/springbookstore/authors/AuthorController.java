@@ -6,7 +6,6 @@ import lombok.RequiredArgsConstructor;
 import me.dev.springbookstore.authors.dto.AuthorCreateRequest;
 import me.dev.springbookstore.authors.dto.AuthorPatchRequest;
 import me.dev.springbookstore.authors.dto.AuthorResponse;
-import me.dev.springbookstore.books.BookStoreService;
 import me.dev.springbookstore.books.dto.BookResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
