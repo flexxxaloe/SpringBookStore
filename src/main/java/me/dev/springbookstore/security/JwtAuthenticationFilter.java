@@ -33,6 +33,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String header = request.getHeader("Authorization");
         if (header == null || !header.startsWith("Bearer ")) {
+            // No token: continue unauthenticated; SecurityConfig decides whether the endpoint is public
             filterChain.doFilter(request, response);
             return;
         }

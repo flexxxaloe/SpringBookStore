@@ -2,7 +2,6 @@ package me.dev.springbookstore.books;
 
 
 import me.dev.springbookstore.authors.AuthorEntity;
-import me.dev.springbookstore.authors.AuthorRepository;
 import me.dev.springbookstore.books.dto.BookCreateRequest;
 import me.dev.springbookstore.books.dto.BookPatchRequest;
 import me.dev.springbookstore.books.dto.BookResponse;

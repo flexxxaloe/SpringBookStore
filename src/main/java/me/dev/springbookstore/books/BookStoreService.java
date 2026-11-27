@@ -24,7 +24,7 @@ public class BookStoreService {
     private final BookMapper mapper;
     private final AuthorRepository authorRepository;
 
-
+    @Transactional(readOnly = true)
     public BookResponse getBookById(Long id) {
         BookEntity book = bookStoreRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
@@ -72,7 +72,6 @@ public class BookStoreService {
 
     @Transactional
     public BookResponse addBook(BookCreateRequest request) {
-        // как проверять уникальность книги? если тайтл повторяться может
         AuthorEntity author = authorRepository.findById(request.authorId())
                 .orElseThrow(() ->
                         new EntityNotFoundException("Author not found")
@@ -106,7 +105,7 @@ public class BookStoreService {
 
         mapper.patchBookEntity(entityBook, request);
 
-        // var saved = bookStoreRepository.save(entityBook); entity стала managed → mapper изменил её поля → при завершении @Transactional Hibernate сам выполнит UPDATE.
+        // Managed entity: dirty checking issues the UPDATE on commit
 
         return mapper.bookEntityToBookResponse(entityBook);
     }
@@ -126,8 +125,6 @@ public class BookStoreService {
         entityBook.setAuthor(author);
 
         BookEntity entity = mapper.updateBookEntity(entityBook, request);
-
-        // var savedEntity = bookStoreRepository.save(entity);
 
         return mapper.bookEntityToBookResponse(entity);
     }
