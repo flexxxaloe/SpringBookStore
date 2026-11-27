@@ -1,6 +1,7 @@
 package me.dev.springbookstore.users;
 
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import me.dev.springbookstore.users.dto.ChangeUserRoleRequest;
 import org.slf4j.Logger;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/users")
+@SecurityRequirement(name = "Bearer Authentication")
 public class UserController {
 
     private static final Logger log = LoggerFactory.getLogger(UserController.class);

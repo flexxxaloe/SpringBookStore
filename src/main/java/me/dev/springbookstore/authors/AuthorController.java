@@ -1,5 +1,6 @@
 package me.dev.springbookstore.authors;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import me.dev.springbookstore.authors.dto.AuthorCreateRequest;
@@ -49,6 +50,7 @@ public class AuthorController {
         return ResponseEntity.ok(authorService.getAuthor(authorId));
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<AuthorResponse> addAuthor(@Valid @RequestBody AuthorCreateRequest createAuthor) {
@@ -57,6 +59,7 @@ public class AuthorController {
         return ResponseEntity.status(HttpStatus.CREATED).body(authorService.addAuthor(createAuthor));
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<AuthorResponse> updateAuthor(@PathVariable("id") long authorId, @Valid @RequestBody AuthorCreateRequest authorUpdate) {
@@ -66,6 +69,7 @@ public class AuthorController {
 
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/{id}")
     public ResponseEntity<AuthorResponse> patchAuthor(@PathVariable("id") long authorId, @Valid @RequestBody AuthorPatchRequest authorUpdate) {
@@ -75,6 +79,7 @@ public class AuthorController {
 
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAuthor(@PathVariable("id") Long authorId) {

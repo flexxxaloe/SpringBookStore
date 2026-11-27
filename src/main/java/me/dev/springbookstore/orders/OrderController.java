@@ -1,5 +1,6 @@
 package me.dev.springbookstore.orders;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import me.dev.springbookstore.orders.dto.OrderCreateRequest;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/orders")
 @RequiredArgsConstructor
+@SecurityRequirement(name = "Bearer Authentication")
 public class OrderController {
 
     private static final Logger log = LoggerFactory.getLogger(OrderController.class);

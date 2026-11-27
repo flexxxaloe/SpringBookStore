@@ -1,6 +1,7 @@
 package me.dev.springbookstore.books;
 
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import me.dev.springbookstore.books.dto.BookCreateRequest;
 import me.dev.springbookstore.books.dto.BookPatchRequest;
@@ -59,6 +60,7 @@ public class BookStoreController {
         return ResponseEntity.ok(bookStoreService.searchBooks(title, authorId, status, pageable));
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<BookResponse> addBook(@Valid @RequestBody BookCreateRequest createBook) {
@@ -71,6 +73,7 @@ public class BookStoreController {
         return ResponseEntity.status(HttpStatus.CREATED).body(bookStoreService.addBook(createBook));
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{bookId}")
     public ResponseEntity<BookResponse> updateBook(@PathVariable long bookId, @Valid @RequestBody BookCreateRequest bookUpdate) {
@@ -80,6 +83,7 @@ public class BookStoreController {
 
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/{bookId}")
     public ResponseEntity<BookResponse> patchBook(@PathVariable long bookId, @Valid @RequestBody BookPatchRequest bookUpdate) {
@@ -89,6 +93,7 @@ public class BookStoreController {
 
     }
 
+    @SecurityRequirement(name = "Bearer Authentication")
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{bookId}")
     public ResponseEntity<Void> deleteBook(@PathVariable long bookId) {

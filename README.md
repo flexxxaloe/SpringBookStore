@@ -187,12 +187,14 @@ The concurrency test overrides one `findById` call with a real JPA read and uses
 
 HTTP security/ownership integration tests and GitHub Actions CI are not yet included.
 
-## API documentation status
+## API documentation
 
-The springdoc Swagger UI dependency is installed. Its default UI path is /swagger-ui/index.html; the OpenAPI description is at /v3/api-docs. The current security configuration requires authentication for these paths, and a Bearer scheme has not yet been configured. Swagger-based authenticated requests are therefore not fully configured yet; use Postman or another HTTP client for authenticated API testing.
+With the application running, Swagger UI is available at http://localhost:8080/swagger-ui/index.html and the OpenAPI description at http://localhost:8080/v3/api-docs. Both are public.
+
+To call protected endpoints, run POST /auth/login, copy the token field from the response, click Authorize and paste the token without the Bearer prefix. Only order, user and ADMIN write operations require the token; book and author reads stay public. Log in as ADMIN to create authors and books, then switch to a USER token to place orders.
 
 ## Design and limitations
 
 The code follows Controller → Service → Repository. DTOs are mapped manually. Order creation is transactional; book versions detect conflicting writes. Application errors are handled centrally, including optimistic locking conflicts mapped to 409.
 
-Remaining work includes HTTP-level security verification, configuring Swagger authentication and CI. The project has no payment integration or refresh-token flow. It is a learning portfolio project, not a deployed commercial bookstore.
+Remaining work includes HTTP-level security verification and CI. The project has no payment integration or refresh-token flow. It is a learning portfolio project, not a deployed commercial bookstore.
